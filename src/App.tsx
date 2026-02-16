@@ -832,10 +832,23 @@ function Shelf({ title, empty, items, ...rest }: ShelfProps) {
         <div className="empty">{empty}</div>
       ) : (
         <div className="row compact">
-          {items.map((item) => (
-            <MovieCard key={item.id} item={item} {...rest} />
-          ))}
-        </div>
+  {items.map((item) => (
+    <MovieCard
+      key={item.id}
+      item={item}
+      onOpen={rest.onOpen}
+      onWatchlist={rest.onWatchlist}
+      onWatched={rest.onWatched}
+      onFavorite={rest.onFavorite}
+      onRate={rest.onRate}
+      hasInWatchlist={rest.hasInWatchlist(item.id)}
+      hasWatched={rest.hasWatched(item.id)}
+      hasFavorite={rest.hasFavorite(item.id)}
+      rating={rest.ratings[item.id]}
+    />
+  ))}
+</div>
+
       )}
     </div>
   )
